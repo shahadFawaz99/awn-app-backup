@@ -1,0 +1,15 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "patch-therapist-auth-and-dashboard",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"$ErrorActionPreference='Stop'; $p='c:/Users/shaha/awn-last-copy/Awn-app/awn-frontend/src/components/therapist-login.tsx'; (Get-Content $p -Raw) -replace \"localStorage.setItem\\('token'\",\"localStorage.setItem('therapist_token'\" | Set-Content $p; $p2='c:/Users/shaha/awn-last-copy/Awn-app/awn-frontend/src/components/DashboardTherapistsLayout.tsx'; (Get-Content $p2 -Raw) -replace \"localStorage.getItem\\('token'\\)\",\"localStorage.getItem('therapist_token')\" | Set-Content $p2; (Get-Content $p2 -Raw) -replace \"label: ar \\? \\\"د\\. منى\\\" : \\\"Dr\\. Mona\\\"\",\"label: ar ? (globalThis.__therapistDisplayNameAr || 'الملف الشخصي') : (globalThis.__therapistDisplayNameEn || 'Profile')\" | Set-Content $p2; $p3='c:/Users/shaha/awn-last-copy/Awn-app/awn-frontend/src/app/[locale]/therapist-dashboard/DashboardTherapists.tsx'; (Get-Content $p3 -Raw) -replace \"localStorage.getItem\\('token'\\)\",\"localStorage.getItem('therapist_token')\" | Set-Content $p3; Write-Output 'Patched therapist token usage and sidebar label'"
+			]
+		}
+	]
+}
